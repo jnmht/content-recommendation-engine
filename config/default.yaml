@@ -1,0 +1,49 @@
+# Content Recommendation Engine — production configuration.
+
+data:
+  interactions_path: data/raw/interactions.tsv
+  catalogue_path: data/raw/catalogue.csv
+  user_column: user_id
+  item_column: item_id
+  rating_column: rating
+  timestamp_column: timestamp
+  # At or above this rating counts as a positive signal. Below it the user saw
+  # the item and did not like it — information about the user, but not something
+  # the engine should have surfaced.
+  positive_threshold: 4
+  min_user_interactions: 5
+  min_item_interactions: 5
+
+split:
+  # Temporal, always. A recommender predicts the future from the past; a random
+  # split hands the model interactions that happened AFTER the ones it is scored
+  # on, which is target leakage in its purest form.
+  mode: temporal
+  test_fraction: 0.20
+  validation_fraction: 0.10
+
+model:
+  similarity: cosine
+  # Two obscure items rated by the same three people have a raw cosine
+  # similarity near 1.0, and that similarity is noise. Shrinkage pulls each pair
+  # toward zero in proportion to how little co-rating evidence supports it.
+  shrinkage: 25.0
+  min_co_ratings: 5
+  neighbourhood_size: 50
+  # Raw ratings conflate "this item is liked" with "this user rates generously".
+  mean_centre: true
+  # The accuracy/discovery dial for the hybrid arm. See docs/model-card.md for
+  # the measured frontier — this point is chosen, not optimised.
+  popularity_weight: 0.5
+
+evaluation:
+  k: 10
+  exclude_seen: true
+  min_test_positives: 1
+
+paths:
+  model_dir: models
+  model_file: item_similarity.npz
+  metrics_file: reports/metrics.json
+  gate_c_file: reports/gate_c.json
+  figures_dir: reports/figures

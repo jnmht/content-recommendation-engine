@@ -1,0 +1,81 @@
+{
+  "split": "validation",
+  "training_interactions": 69501,
+  "evaluation_interactions": 9929,
+  "catalogue_size": 1331,
+  "results": {
+    "item_cf": {
+      "k": 10,
+      "users_evaluated": 74,
+      "users_skipped_cold": 77,
+      "users_skipped_no_target": 1,
+      "precision@10": 0.02702702702702703,
+      "recall@10": 0.03134783375928101,
+      "ndcg@10": 0.031233676184585425,
+      "catalogue_coverage": 0.3486100676183321,
+      "distinct_items_recommended": 464,
+      "mean_novelty_bits": 10.915795088854773
+    },
+    "hybrid": {
+      "k": 10,
+      "users_evaluated": 74,
+      "users_skipped_cold": 77,
+      "users_skipped_no_target": 1,
+      "precision@10": 0.07027027027027026,
+      "recall@10": 0.05852892210546446,
+      "ndcg@10": 0.09582935603260886,
+      "catalogue_coverage": 0.10518407212622088,
+      "distinct_items_recommended": 140,
+      "mean_novelty_bits": 8.405193861382386
+    },
+    "most_popular": {
+      "k": 10,
+      "users_evaluated": 74,
+      "users_skipped_cold": 77,
+      "users_skipped_no_target": 1,
+      "precision@10": 0.06351351351351352,
+      "recall@10": 0.06656004422488977,
+      "ndcg@10": 0.08874343722548353,
+      "catalogue_coverage": 0.05259203606311044,
+      "distinct_items_recommended": 70,
+      "mean_novelty_bits": 7.933515798141531
+    },
+    "random": {
+      "k": 10,
+      "users_evaluated": 74,
+      "users_skipped_cold": 77,
+      "users_skipped_no_target": 1,
+      "precision@10": 0.004054054054054054,
+      "recall@10": 0.0084525702172761,
+      "ndcg@10": 0.004742106536850571,
+      "catalogue_coverage": 0.4132231404958678,
+      "distinct_items_recommended": 550,
+      "mean_novelty_bits": 11.581473341797409
+    }
+  },
+  "ranking_by_ndcg": [
+    {
+      "arm": "hybrid",
+      "ndcg@10": 0.09582935603260886
+    },
+    {
+      "arm": "most_popular",
+      "ndcg@10": 0.08874343722548353
+    },
+    {
+      "arm": "item_cf",
+      "ndcg@10": 0.031233676184585425
+    },
+    {
+      "arm": "random",
+      "ndcg@10": 0.004742106536850571
+    }
+  ],
+  "winner_by_ndcg": "hybrid",
+  "cf_vs_popular": {
+    "ndcg_lift": -0.057509761040898104,
+    "coverage_ratio": 6.628571428571429,
+    "novelty_gain_bits": 2.982279290713242,
+    "beats_popular_on_ndcg": false
+  }
+}

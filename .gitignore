@@ -1,0 +1,86 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+pip-wheel-metadata/
+
+# ---- Environments ----
+.venv/
+venv/
+env/
+ENV/
+.python-version
+.conda/
+
+# ---- Jupyter ----
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/*
+profile_default/
+ipython_config.py
+
+# ---- Data (fetched, never committed) ----
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+data/interim/*
+!data/interim/.gitkeep
+data/external/*
+!data/external/.gitkeep
+
+# ---- Model artefacts ----
+models/*
+!models/.gitkeep
+*.h5
+*.keras
+*.pkl
+*.joblib
+*.onnx
+*.pb
+saved_models/
+checkpoints/
+mlruns/
+.mlflow/
+
+# ---- Logs and reports ----
+logs/
+*.log
+runs/
+tensorboard/
+reports/figures/*
+!reports/figures/.gitkeep
+
+# ---- Tooling ----
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.tox/
+.hypothesis/
+
+# ---- Secrets ----
+.env
+.env.*
+!.env.example
+*.pem
+credentials.json
+
+# ---- OS / editor ----
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*~
+~$*
+
+# Reference dataset (2 MB, versioned deliberately — see data/README.md)
+!data/raw/interactions.tsv
+!data/raw/catalogue.csv

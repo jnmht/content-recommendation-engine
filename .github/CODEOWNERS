@@ -1,0 +1,10 @@
+# Model ownership is individual, not team-level.
+*                                         @jnmht
+
+# The evaluation surface is the product here: coverage and novelty are what
+# separate a discovery engine from a popularity chart.
+/src/recommendation_engine/evaluate.py    @jnmht
+/src/recommendation_engine/model.py       @jnmht
+
+/docs/model-card.md                       @jnmht
+/docs/project-charter.md                  @jnmht

@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  quality:
+    name: Lint, test, train, assert the discovery guardrail
+    runs-on: ubuntu-latest
+    env:
+      PYTHONPATH: src
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Lint
+        run: ruff check src tests
+      - name: Format check
+        run: black --check src tests
+      - name: Unit tests
+        run: pytest -q
+      - name: Train and compare every arm
+        run: python -m recommendation_engine.train --config config/default.yaml
+
+      # The guardrail that distinguishes this from a popularity chart. An
+      # optimisation that quietly raises accuracy by concentrating on
+      # blockbusters would otherwise look like an improvement.
+      - name: Assert catalogue coverage
+        run: |
+          python - <<'PY'
+          import json, sys
+          report = json.load(open("reports/metrics.json"))
+          coverage = report["results"]["hybrid"]["catalogue_coverage"]
+          print(f"hybrid catalogue coverage: {coverage:.1%}")
+          if coverage < 0.10:
+              sys.exit(
+                  f"Coverage {coverage:.1%} is below the 10% floor. A discovery "
+                  "surface that stops discovering has failed its purpose."
+              )
+          PY

@@ -1,0 +1,51 @@
+[
+  {
+    "alpha": 0.0,
+    "precision": 0.027,
+    "ndcg": 0.0305,
+    "coverage": 0.3441,
+    "novelty_bits": 10.93
+  },
+  {
+    "alpha": 0.2,
+    "precision": 0.0581,
+    "ndcg": 0.0926,
+    "coverage": 0.1878,
+    "novelty_bits": 8.97
+  },
+  {
+    "alpha": 0.35,
+    "precision": 0.0662,
+    "ndcg": 0.098,
+    "coverage": 0.1367,
+    "novelty_bits": 8.62
+  },
+  {
+    "alpha": 0.5,
+    "precision": 0.0703,
+    "ndcg": 0.0958,
+    "coverage": 0.1052,
+    "novelty_bits": 8.41
+  },
+  {
+    "alpha": 0.65,
+    "precision": 0.0757,
+    "ndcg": 0.0997,
+    "coverage": 0.0834,
+    "novelty_bits": 8.24
+  },
+  {
+    "alpha": 0.8,
+    "precision": 0.0784,
+    "ndcg": 0.098,
+    "coverage": 0.0654,
+    "novelty_bits": 8.12
+  },
+  {
+    "alpha": 1.0,
+    "precision": 0.0635,
+    "ndcg": 0.0887,
+    "coverage": 0.0526,
+    "novelty_bits": 7.93
+  }
+]
